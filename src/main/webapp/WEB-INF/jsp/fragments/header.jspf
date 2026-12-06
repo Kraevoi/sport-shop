@@ -1,0 +1,39 @@
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<fmt:setLocale value="ru_RU"/>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${title}"/> — Атлет</title>
+    <link rel="stylesheet" href="${ctx}/css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="wrap topbar-in">
+        <a class="brand" href="${ctx}/catalog">Атлет<span>спортивная одежда</span></a>
+        <form class="topsearch" method="get" action="${ctx}/catalog" role="search">
+            <input type="search" name="q" placeholder="Поиск по названию" value="<c:out value='${param.q}'/>" aria-label="Поиск по названию">
+            <button type="submit">Найти</button>
+        </form>
+        <nav class="topnav">
+            <c:choose>
+                <c:when test="${not empty user}">
+                    <c:if test="${user.admin}"><a href="${ctx}/admin" class="${nav == 'admin' ? 'active' : ''}">Управление</a></c:if>
+                    <a href="${ctx}/account" class="${nav == 'account' ? 'active' : ''}">Кабинет</a>
+                    <form method="post" action="${ctx}/logout" class="inline"><button type="submit" class="linkbtn">Выйти</button></form>
+                </c:when>
+                <c:otherwise>
+                    <a href="${ctx}/login" class="${nav == 'login' ? 'active' : ''}">Вход</a>
+                    <a href="${ctx}/register" class="${nav == 'register' ? 'active' : ''}">Регистрация</a>
+                </c:otherwise>
+            </c:choose>
+            <a href="${ctx}/cart" class="cartlink ${nav == 'cart' ? 'active' : ''}">Корзина<c:if test="${cartCount > 0}"><span class="count">${cartCount}</span></c:if></a>
+        </nav>
+    </div>
+</header>
+<main class="wrap">
+<c:if test="${not empty sessionScope.flash}">
+    <div class="notice"><c:out value="${sessionScope.flash}"/></div>
+    <c:remove var="flash" scope="session"/>
+</c:if>

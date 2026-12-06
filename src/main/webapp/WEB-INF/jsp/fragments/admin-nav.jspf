@@ -1,0 +1,5 @@
+<div class="subnav">
+    <a href="${ctx}/admin/products" class="${sub == 'products' ? 'active' : ''}">Товары</a>
+    <a href="${ctx}/admin/categories" class="${sub == 'categories' ? 'active' : ''}">Категории</a>
+    <a href="${ctx}/admin/users" class="${sub == 'users' ? 'active' : ''}">Пользователи</a>
+</div>

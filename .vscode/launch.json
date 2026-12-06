@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Магазин (http://localhost:8080)",
+            "request": "launch",
+            "mainClass": "com.shop.Main",
+            "projectName": "sport-shop",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}

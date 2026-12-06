@@ -1,0 +1,4 @@
+<c:choose>
+    <c:when test="${not empty img.imageUrl}"><img src="${ctx}${img.imageUrl}" alt="<c:out value='${img.name}'/>" loading="lazy"></c:when>
+    <c:otherwise><span class="noimg">Нет фото</span></c:otherwise>
+</c:choose>

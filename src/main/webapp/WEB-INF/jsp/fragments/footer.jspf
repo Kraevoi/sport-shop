@@ -1,0 +1,9 @@
+</main>
+<footer class="foot">
+    <div class="wrap foot-in">
+        <span>Атлет — интернет-магазин спортивной одежды</span>
+        <span class="muted">Учебный проект: Java, JSP, SQL Server</span>
+    </div>
+</footer>
+</body>
+</html>
